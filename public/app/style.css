@@ -1,0 +1,285 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Hind Siliguri',sans-serif;background:#0f172a;color:#0f172a;padding-bottom:30px}
+.header{background:linear-gradient(135deg,#064e3b 0%,#059669 45%,#10b981 100%);color:#fff;padding:20px 18px 28px;border-radius:0 0 32px 32px;position:relative;overflow:hidden;text-align:center}
+.header:before{content:'';position:absolute;width:220px;height:220px;background:rgba(255,255,255,.12);border-radius:50%;top:-80px;right:-60px;animation:floatY 5s ease-in-out infinite}
+.header:after{content:'';position:absolute;width:140px;height:140px;background:rgba(250,204,21,.25);border-radius:50%;bottom:-50px;left:-30px;animation:floatY 6s ease-in-out infinite reverse}
+.topRow{display:flex;justify-content:center;align-items:center;position:relative;z-index:2}
+.logo{font-size:28px;font-weight:700;animation:wiggle 4s ease-in-out infinite}
+.header p{margin:8px 0 0;font-size:13px;opacity:.9;position:relative;text-align:center}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:20px;font-size:12px;margin-top:12px;position:relative;animation:fadeDown .6s ease both;margin-left:auto;margin-right:auto}
+.threeDot{position:absolute;top:14px;right:14px;z-index:5;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;transition:.2s}
+.threeDot:active{transform:scale(.9)}
+.stats{display:flex;gap:10px;max-width:660px;margin:14px auto 0;padding:0 14px}
+.stat{flex:1;background:#fff;padding:14px 6px;border-radius:20px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.12);animation:popIn .4s ease both;transition:transform .25s}
+.stat b{font-size:24px;display:block;transition:transform .3s}
+.stat b.bump{animation:bump .4s ease}
+.stat small{color:#64748b;font-size:12px;font-weight:600}
+.progress{max-width:660px;margin:12px auto 0;padding:0 14px}
+.progress-bar{height:12px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#059669,#10b981,#f59e0b);background-size:200% 100%;border-radius:20px;width:0%;transition:width .8s cubic-bezier(.2,.9,.3,1.2);animation:shimmer 2s linear infinite}
+.progress-fill.grow{animation:shimmer 2s linear infinite, progressPop .5s ease}
+.progress-text{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-top:6px;font-weight:600}
+.wrap{max-width:660px;margin:0 auto;padding:0 14px}
+.searchCard{background:#fff;padding:16px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.12);margin-top:14px;animation:fadeDown .4s ease both}
+.searchCard input{width:100%;padding:15px 16px;border:2px solid #e2e8f0;border-radius:16px;font-size:16px;outline:none;font-family:inherit;background:#f8fafc;transition:.2s}
+.searchCard input:focus{border-color:#059669;background:#fff;box-shadow:0 0 0 4px rgba(5,150,105,.12)}
+.chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chips button{padding:9px 16px;border-radius:999px;border:1.5px solid #e2e8f0;background:#fff;color:#334155;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;transition:.2s}
+.chips button.active{background:#0f172a;color:#fff;transform:scale(1.03);box-shadow:0 6px 14px rgba(15,23,42,.25)}
+.card{background:#fff;margin:12px 0;padding:16px;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.06);display:flex;gap:12px;align-items:center;border:1px solid #f1f5f9;position:relative;overflow:hidden;animation:cardIn .35s ease both;transition:transform .2s, box-shadow .2s}
+.card:active{transform:scale(.98)}
+.card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:#f59e0b}
+.card.done:before{background:#059669}
+.avatar{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#fef3c7,#fde68a);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.card.done .avatar{background:linear-gradient(135deg,#d1fae5,#a7f3d0)}
+.card b{font-size:16px}.card small{color:#64748b;font-size:12.5px;line-height:1.5}
+.tag{display:inline-block;background:#e0e7ff;color:#3730a3;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;margin-top:4px}
+.statusPill{display:inline-flex;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;margin-top:5px}
+.statusPill.done{background:#dcfce7;color:#166534}.statusPill.pending{background:#fef3c7;color:#92400e}
+.tokenBtn{padding:11px 14px;border:none;border-radius:14px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;font-size:13px;transition:transform .15s, background .2s;will-change:transform}
+.tokenBtn:active{transform:scale(.9)}
+.tokenBtn.done{background:linear-gradient(135deg,#059669,#10b981);color:#fff}
+.tokenBtn.pending{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff}
+.tokenBtn.justDone{animation:tokenPop .45s ease}
+.centerTag{display:inline-block;background:#dbeafe;color:#1e40af;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;margin-top:4px}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:99;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}.popup{background:#fff;width:100%;max-width:540px;border-radius:28px 28px 0 0;padding:22px 20px 28px;max-height:92vh;overflow:auto;animation:slideUp .35s ease both}
+.popup .handle{width:44px;height:5px;background:#e2e8f0;border-radius:99px;margin:-8px auto 14px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #e2e8f0;padding:11px 2px;font-size:14px}
+.row span:first-child{color:#64748b}.row span:last-child{font-weight:600;text-align:right}
+.btn{width:100%;padding:14px;border:none;border-radius:16px;font-size:15px;margin-top:10px;cursor:pointer;font-weight:700;font-family:inherit;transition:.2s}
+.btn:active{transform:scale(.97)}
+.btn-print{background:#0f172a;color:#fff}.btn-slip{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff}.btn-wa{background:#25D366;color:#fff}.btn-family{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff}.btn-close{background:#f1f5f9;color:#334155}.btn-green{background:linear-gradient(135deg,#059669,#10b981);color:#fff}
+#printArea{display:none}
+@media print{body *{visibility:hidden} #printArea,#printArea *{visibility:visible} #printArea{position:absolute;left:0;top:0;width:100%;padding:10px}}
+.footer{text-align:center;color:#94a3b8;font-size:12px;padding:16px}
+.familyHead{background:linear-gradient(135deg,#ede9fe,#ddd6fe);padding:14px;border-radius:18px;text-align:center;margin:12px 0;font-weight:700;animation:fadeDown .35s ease}
+.settingBox{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:14px;margin-top:12px}
+.settingBox h3{margin:0 0 8px;font-size:15px}
+.settingBox input,.settingBox select,.settingBox textarea{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:12px;font-family:inherit;font-size:14px;outline:none;background:#fff;margin-top:8px}
+.settingBox input:focus,.settingBox select:focus,.settingBox textarea:focus{border-color:#059669}
+.miniList{max-height:220px;overflow:auto;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.miniItem{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;padding:10px;border-radius:12px;cursor:pointer}
+.fileBtn{display:block;text-align:center;background:#0f172a;color:#fff;padding:13px;border-radius:14px;font-weight:700;cursor:pointer;margin-top:8px}
+.devCardExact{display:flex;gap:0;align-items:stretch;background:#fff;border-radius:26px;padding:14px 16px 14px 14px;margin-top:14px;box-shadow:0 10px 30px rgba(15,23,42,.10);text-decoration:none;color:inherit;overflow:hidden}
+.devCardExact .devLeft{width:100px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-right:10px;border-right:1px solid #f1f5f9}
+.devCardExact #devPhotoBox{width:82px;height:82px;border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden;cursor:pointer}
+.devCardExact #devPhotoBox img{width:100%;height:100%;object-fit:cover}
+.devCardExact .devRight{flex:1;min-width:0;padding-left:10px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.devCardExact .devLabel{font-family:Georgia,serif;font-size:15px !important;letter-spacing:3px !important;font-weight:400;color:#9ca3af !important;line-height:1;margin:0 !important}
+.devCardExact .devSignWrap{margin:0;display:flex;justify-content:center;align-items:center;width:100% !important;background:transparent !important;box-shadow:none !important;overflow:hidden}
+.devCardExact .devSignWrap img{width:100% !important;max-width:none !important;height:118px !important;object-fit:contain !important;background:transparent !important;box-shadow:none !important;filter:none !important;mix-blend-mode:multiply;transform:scale(1.15)}
+.devCardExact .devSontan{font-family:'Hind Siliguri',sans-serif;font-size:12px !important;font-weight:500 !important;color:#9ca3af !important;line-height:1.2;margin-top:0 !important}
+#settingsPage{display:none;max-width:660px;margin:0 auto;padding:0 14px 30px;animation:fadeDown .3s ease}
+.settingsPageHead{display:flex;align-items:center;gap:10px;padding:16px 2px;position:sticky;top:0;background:#0f172a;z-index:10}
+.tokenPreview{background:linear-gradient(135deg,#fef3c7,#fde68a);border:2px dashed #f59e0b;border-radius:16px;padding:14px;text-align:center;margin-top:10px}
+.editable{cursor:pointer}
+.editable:hover{outline:2px dashed #facc15;outline-offset:2px;border-radius:8px}
+.voucher{width:380px;max-width:100%;margin:auto;background:#fff;border-radius:18px;overflow:hidden;font-family:'Hind Siliguri',sans-serif}
+.v-top{padding:14px;text-align:center}
+.v-photo{width:120px;height:135px;border-radius:12px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+.v-photo img{width:100%;height:100%;object-fit:cover}
+.v-circle{width:84px;height:84px;margin:auto;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.v-circle img{width:100%;height:100%;object-fit:contain}
+.centerItem{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e2e8f0;padding:10px;border-radius:12px;margin-top:8px}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(1.5deg)}75%{transform:rotate(-1.5deg)}}
+@keyframes shimmer{0%{background-position:0% 0}100%{background-position:200% 0}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes tokenPop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes progressPop{0%{transform:scaleY(1)}50%{transform:scaleY(1.6)}100%{transform:scaleY(1)}}
+.v-token-glow{animation:glowPulse 2s infinite}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.6)}50%{box-shadow:0 0 0 8px rgba(250,204,21,0)}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:999;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ===== নতুন প্রোফাইল কার্ড ডিজাইন - ঠিক করা ===== */
+.profile-card{width:min(100%,760px);min-height:0;margin:auto;position:relative;overflow:hidden;border:1.5px solid #c7dcff;border-radius:38px;background:linear-gradient(145deg,#fff,#f4f8ff);padding:30px 24px 42px;box-shadow:0 12px 36px #1f56a014}
+.profile-card:before{content:"";position:absolute;width:380px;height:210px;right:-175px;top:-125px;border-radius:50%;background:linear-gradient(135deg,#edf5ff55,#c5dcff99);transform:rotate(24deg)}
+.profile-card:after{content:"";position:absolute;width:650px;height:240px;left:-180px;bottom:-165px;border:40px solid #d3e5ff94;border-radius:50%;transform:rotate(12deg);box-shadow:0 -30px 0 -4px #e3fffb3;pointer-events:none}
+.profile-card .inner{position:relative;z-index:1}
+.profile-card .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:40px}
+.profile-card .heading{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:700;white-space:nowrap}
+.profile-card .heading svg{width:34px;height:38px;fill:#087be0}
+.profile-card .edit{display:flex;align-items:center;gap:12px;border:1.5px solid #9bc7ff;border-radius:40px;padding:10px 23px;background:linear-gradient(135deg,#edf6ff,#e3efff);color:#0c214b;font:600 19px "Hind Siliguri",sans-serif;white-space:nowrap;box-shadow:0 5px 14px #2a75cd17;cursor:pointer}
+.profile-card .edit svg{width:27px;height:27px;fill:#0c214b}
+.profile-card .identity{display:grid;grid-template-columns:245px 1fr;align-items:center;gap:22px;padding:0 4px 34px;border-bottom:1px solid #cbdfff}
+.profile-card .avatar-wrap{width:220px;height:220px;border-radius:50%;padding:10px;border:3px solid #a9d0ff;background:linear-gradient(145deg,#e8f3ff,#fff);position:relative;box-shadow:0 12px 26px #367dd121;flex:none}
+.profile-card .avatar{height:100%;width:100%;border-radius:50%;background:linear-gradient(145deg,#e7f2ff,#f7fbff);display:grid;place-items:center;overflow:hidden}
+.profile-card .avatar svg{width:150px;height:150px;fill:#0786e8}
+.profile-card .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.profile-card .camera{position:absolute;right:-2px;bottom:-3px;width:76px;height:76px;border-radius:50%;background:#0b214d;border:5px solid white;display:grid;place-items:center;box-shadow:0 6px 15px #8eb8e8;cursor:pointer}
+.profile-card .camera svg{width:35px;height:35px;fill:white}
+.profile-card .person h1{font-size:36px;line-height:1.38;margin:0 0 22px;font-weight:700}
+.profile-card .meta{display:flex;align-items:center;gap:12px;color:#526e99;font-size:23px;line-height:1.5;margin:8px 0}
+.profile-card .meta svg{width:27px;height:27px;fill:#0c214b;flex:none}
+.profile-card .meta.phone{color:#0866c9;font-weight:600;font-size:25px}
+.profile-card .meta.phone svg{fill:#244d8c}
+.profile-card .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 20px;margin:30px 0 38px}
+.profile-card .info{min-height:130px;border:1.5px solid #d5e4ff;border-radius:29px;background:#ffffffc9;box-shadow:0 10px 19px #2d6fc417;display:flex;align-items:center;gap:18px;padding:16px 18px}
+.profile-card .iconbox{width:112px;height:112px;flex:none;border-radius:25px;background:linear-gradient(145deg,#edf6ff,#e8f1fc);display:grid;place-items:center}
+.profile-card .iconbox svg{width:66px;height:66px;fill:#0b438d}
+.profile-card .iconbox .blue{fill:#087be0}
+.profile-card .label{font-size:21px;color:#526e99;margin-bottom:3px;white-space:nowrap}
+.profile-card .value{font-size:24px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.profile-card .contact{display:flex;align-items:center;gap:20px;min-height:150px;border:1.5px solid #c9f0e8;border-radius:34px;background:linear-gradient(110deg,#effbf8,#f3fbf9);padding:18px}
+.profile-card .contact .iconbox{background:#e2f7f1}
+.profile-card .contact .iconbox svg{fill:#079b55;width:70px;height:70px}
+.profile-card .contact-info{flex:1;min-width:0}
+.profile-card .contact-label{font-size:22px;color:#526e99}
+.profile-card .number{font-size:30px;font-weight:700;color:#079b55;line-height:1.3}
+.profile-card .divider{height:76px;width:2px;background:#079b55;margin:0 8px}
+.profile-card .active{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:50px;background:#d8f5e9;color:#078c4e;font-size:22px;font-weight:700;white-space:nowrap}
+.profile-card .active svg{width:36px;height:36px;fill:#079b55}
+@media(max-width:650px){
+.profile-card{min-height:0;border-radius:27px;padding:22px 15px 35px}
+.profile-card .top{margin-bottom:30px}
+.profile-card .heading{font-size:20px;gap:8px}
+.profile-card .heading svg{width:27px;height:30px}
+.profile-card .edit{font-size:15px;padding:8px 13px;gap:7px}
+.profile-card .edit svg{width:21px;height:21px}
+.profile-card .identity{grid-template-columns:120px 1fr;gap:14px;padding-bottom:23px}
+.profile-card .avatar-wrap{width:116px;height:116px;padding:6px;border-width:2px}
+.profile-card .avatar svg{width:82px;height:82px}
+.profile-card .camera{width:43px;height:43px;border-width:3px}
+.profile-card .camera svg{width:21px;height:21px}
+.profile-card .person h1{font-size:22px;line-height:1.35;margin-bottom:12px}
+.profile-card .meta{font-size:14px;gap:6px;margin:5px 0}
+.profile-card .meta svg{width:18px;height:18px}
+.profile-card .meta.phone{font-size:16px}
+.profile-card .grid{gap:12px;margin:20px 0 24px}
+.profile-card .info{min-height:94px;border-radius:19px;padding:10px;gap:9px}
+.profile-card .iconbox{width:62px;height:62px;border-radius:17px}
+.profile-card .iconbox svg{width:39px;height:39px}
+.profile-card .label{font-size:14px}
+.profile-card .value{font-size:16px}
+.profile-card .contact{min-height:105px;border-radius:23px;padding:11px;gap:10px}
+.profile-card .contact .iconbox{width:62px;height:62px}
+.profile-card .contact .iconbox svg{width:42px;height:42px}
+.profile-card .contact-label{font-size:15px}
+.profile-card .number{font-size:20px}
+.profile-card .divider{height:52px;margin:0 2px}
+.profile-card .active{font-size:15px;padding:9px 10px;gap:5px}
+.profile-card .active svg{width:24px;height:24px}
+}
+@media(max-width:390px){
+.profile-card .identity{grid-template-columns:96px 1fr;gap:10px}
+.profile-card .avatar-wrap{width:94px;height:94px}
+.profile-card .person h1{font-size:19px}
+.profile-card .meta{font-size:12px}
+.profile-card .meta.phone{font-size:14px}
+.profile-card .info{gap:7px;padding:8px}
+.profile-card .iconbox{width:51px;height:51px}
+.profile-card .iconbox svg{width:32px;height:32px}
+.profile-card .label{font-size:12px}
+.profile-card .value{font-size:14px}
+.profile-card .contact .iconbox{width:49px;height:49px}
+.profile-card .number{font-size:17px}
+.profile-card .active{font-size:13px;padding:8px}
+}
+/* ===== প্রোফাইল গ্রিড ফিক্স - আইকন ছোট + কার্ড সমান ===== */
+.profile-card .grid{align-items:stretch}
+.profile-card .info{min-height:96px;align-items:flex-start}
+.profile-card .info>div:last-child{flex:1;min-width:0}
+.profile-card .value{word-break:break-word;line-height:1.4}
+@media(max-width:650px){
+.profile-card .grid{gap:10px}
+.profile-card .info{min-height:88px;padding:10px 10px;gap:8px;align-items:center}
+.profile-card .iconbox{width:48px;height:48px;border-radius:14px;flex:none}
+.profile-card .iconbox svg{width:28px;height:28px}
+.profile-card .contact .iconbox svg{width:28px;height:28px}
+.profile-card .label{font-size:12px;margin-bottom:2px}
+.profile-card .value{font-size:15px;line-height:1.4}
+.profile-card .person h1{font-size:21px}
+}
+@media(max-width:390px){
+.profile-card .iconbox{width:44px;height:44px}
+.profile-card .iconbox svg{width:26px;height:26px}
+.profile-card .value{font-size:14px}
+.profile-card .info{min-height:84px}
+}
+/* ===== ছবি পুরা গোল + লেখা WebCode এর মতো - ফাইনাল ফিক্স ===== */
+.profile-card .avatar-wrap{aspect-ratio:1/1;overflow:hidden}
+.profile-card .avatar{width:100%!important;height:100%!important;aspect-ratio:1/1;border-radius:50%!important;overflow:hidden}
+.profile-card .avatar img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center top!important;border-radius:50%!important;display:block}
+.profile-card .value{white-space:normal;word-break:keep-all;overflow-wrap:normal;font-variant-numeric:tabular-nums;letter-spacing:.2px;line-height:1.5}
+.profile-card .info{align-items:center}
+.profile-card .label{white-space:normal}
+@media(max-width:650px){
+.profile-card .value{font-size:15px}
+.profile-card .grid{gap:10px}
+.profile-card .info{padding:12px 10px}
+}
+/* ===== ফাইনাল ফিক্স v2 - কার্ড সমান + ছবি গোল + ক্যামেরা ছোট + নাম্বার ইংরেজি ===== */
+.profile-card .grid{grid-auto-rows:1fr!important;align-items:stretch!important}
+.profile-card .info{height:100%!important;min-height:92px!important;display:flex!important;align-items:center!important}
+.profile-card .info>div:last-child{display:flex!important;flex-direction:column!important;justify-content:center!important;min-height:56px!important}
+.profile-card .avatar-wrap{padding:3px!important;overflow:visible!important}
+.profile-card .avatar img{object-position:center 20%!important}
+.profile-card .camera{width:30px!important;height:30px!important;border-width:2px!important;right:2px!important;bottom:4px!important;min-width:30px!important}
+.profile-card .camera svg{width:15px!important;height:15px!important}
+#profileNidBig,#profileVoterBig{font-family:Arial,sans-serif!important;letter-spacing:.5px!important;word-break:keep-all!important;white-space:nowrap!important}
+@media(max-width:650px){
+.profile-card .camera{width:30px!important;height:30px!important}
+.profile-card .camera svg{width:15px!important;height:15px!important}
+}
+/* ===== ★★★ নতুন কোড - এইটা দিয়াই কার্ড সমান হইবো ★★★ ===== */
+.profile-card .grid{grid-auto-rows:104px!important;gap:10px!important}
+.profile-card .info{height:104px!important;min-height:104px!important;max-height:104px!important;padding:10px!important;gap:8px!important;align-items:center!important;overflow:hidden!important;box-sizing:border-box!important}
+.profile-card .info>div:last-child{min-height:0!important;justify-content:center!important}
+.profile-card .iconbox{width:44px!important;height:44px!important;min-width:44px!important;border-radius:12px!important}
+.profile-card .iconbox svg{width:26px!important;height:26px!important}
+.profile-card .label{font-size:12px!important;margin-bottom:2px!important}
+.profile-card .value{font-size:14px!important;line-height:1.4!important}
+.profile-card .info .value{display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.profile-card .avatar-wrap{padding:3px!important;overflow:visible!important}
+.profile-card .avatar{border-radius:50%!important;overflow:hidden!important}
+.profile-card .avatar img{object-position:center 15%!important}
+.profile-card .camera{width:28px!important;height:28px!important;min-width:28px!important;border-width:2px!important;right:0!important;bottom:2px!important}
+.profile-card .camera svg{width:14px!important;height:14px!important}
+#profileNidBig,#profileVoterBig{font-size:14px!important;white-space:nowrap!important}
+@media(max-width:390px){
+.profile-card .grid{grid-auto-rows:96px!important}
+.profile-card .info{height:96px!important;min-height:96px!important;max-height:96px!important}
+}
+/* ===== ★★★ নতুন কোড v3 - ছবি ১০০% গোল - এইটাই শেষ ★★★ ===== */
+.profile-card .identity{grid-template-columns:118px 1fr!important;align-items:center!important}
+.profile-card .avatar-wrap{
+  width:116px!important;height:116px!important;
+  min-width:116px!important;max-width:116px!important;
+  min-height:116px!important;max-height:116px!important;
+  aspect-ratio:1/1!important;flex:none!important;flex-shrink:0!important;
+  padding:0!important;border:3px solid #a9d0ff!important;
+  border-radius:50%!important;overflow:hidden!important;
+  box-sizing:border-box!important;background:#fff!important;
+}
+.profile-card .avatar{
+  width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;
+  border-radius:50%!important;overflow:hidden!important;
+  display:block!important;padding:0!important;margin:0!important;
+}
+.profile-card .avatar img{
+  width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;
+  object-fit:cover!important;object-position:center center!important;
+  border-radius:50%!important;display:block!important;
+}
+.profile-card .camera{width:28px!important;height:28px!important;min-width:28px!important;right:2px!important;bottom:2px!important;z-index:5!important}
+@media(max-width:390px){
+.profile-card .identity{grid-template-columns:96px 1fr!important}
+.profile-card .avatar-wrap{width:94px!important;height:94px!important;min-width:94px!important;max-width:94px!important;min-height:94px!important;max-height:94px!important}
+}
+/* ===== ★★★ নতুন কোড v4 - ক্যামেরা আইকন গোলের বাইরে ★★★ ===== */
+.profile-card .avatar-wrap{overflow:visible!important}
+.profile-card .camera{
+  right:-4px!important;bottom:-2px!important;
+  width:30px!important;height:30px!important;min-width:30px!important;
+  border:3px solid #fff!important;
+  box-shadow:0 3px 8px rgba(0,0,0,.25)!important;
+  z-index:10!important;
+}
+.profile-card .camera svg{width:15px!important;height:15px!important}

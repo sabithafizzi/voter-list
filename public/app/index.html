@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votar list</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#059669">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+.header-pattern{background-image:radial-gradient(circle at 50% 0%, rgba(16,185,129,.28) 0%, transparent 68%),radial-gradient(circle at 85% 90%, rgba(251,191,36,.14) 0%, transparent 55%)}
+@keyframes scissorGlide{0%{left:0%}100%{left:100%}}
+.scissors-cutting{animation:scissorGlide 1.4s cubic-bezier(.35,0,.25,1) forwards}
+@keyframes cutTrailExpand{0%{width:0%}100%{width:100%}}
+.cut-trail-active{animation:cutTrailExpand 1.4s cubic-bezier(.35,0,.25,1) forwards}
+@media print{ .no-print{display:none!important} #tokenCard{box-shadow:none!important} }
+</style>
+</head>
+<body>
+<div id="toast">✅ সেভ হইছে</div>
+<div class="header" id="mainHeader">
+<button class="threeDot" onclick="openSettingsPage()">⋮</button>
+<div class="topRow"><div style="display:flex;align-items:center;gap:8px;justify-content:center"><span style="font-size:30px">🗳️</span><div class="logo"><span id="headerUnion">বাঘাসুরা ইউনিয়ন</span></div></div></div>
+<p id="headerArea">বাঘাসুরা • মাধবপুর • হবিগঞ্জ</p>
+<div><span class="badge">✦ ইউনিয়ন ভোটার প্যানেল • দলীয় প্রচারণা টোকেন</span></div>
+</div>
+<div class="stats" id="mainStats">
+<div class="stat"><b id="total">0</b><small>এই ফিল্টারে ভোটার</small></div>
+<div class="stat"><b id="doneCount" style="color:#059669">0</b><small>✅ টোকেন দিছি</small></div>
+<div class="stat"><b id="leftCount" style="color:#f59e0b">0</b><small>⏳ বাকি আছে</small></div>
+</div>
+<div class="progress" id="mainProgress"><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div class="progress-text"><span id="progressText">০% সম্পন্ন</span><span>টোকেন বিতরণ</span></div></div>
+<div class="wrap" id="mainWrap">
+<div class="searchCard">
+<input id="q" placeholder="নাম / বাবার নাম / মায়ের নাম / ভোটার নং..." oninput="onSearchInput()">
+<div class="chips"><button class="active" onclick="setFilter('all',this)">✦ সব</button><button onclick="setFilter('done',this)">✅ টোকেন দিছি</button><button onclick="setFilter('pending',this)">⏳ টোকেন বাকি</button></div>
+</div>
+<div id="list"></div>
+</div>
+<div id="settingsPage">
+<div class="settingsPageHead"><button onclick="closeSettingsPage()" style="width:40px;height:40px;border-radius:50%;background:#fff;border:none;font-size:18px;cursor:pointer;flex-shrink:0">←</button><div><b style="color:#fff;font-size:18px">⚙️ সেটিংস</b><br><small style="color:#94a3b8">প্রোফাইল, এলাকা, ওয়ার্ড, টোকেন, Excel</small></div><span style="margin-left:auto;background:#059669;color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap" id="settingsAreaBtn2">বাঘাসুরা</span></div>
+<div id="settingsPageContent"></div>
+</div>
+<div class="modal" id="modal" onclick="if(event.target==this)closePop()">
+<div class="popup" style="padding:0;max-height:92vh;overflow:auto;background:transparent;box-shadow:none">
+<main id="tokenCard" class="relative w-full max-w-md mx-auto rounded-[28px] bg-white shadow-[0_22px_55px_-14px_rgba(6,40,30,0.22)] border border-slate-200/90 overflow-hidden">
+<header class="relative bg-gradient-to-br from-[#062c21] via-[#093d2e] to-[#0b1f2a] header-pattern px-5 pt-5 pb-4 text-center text-white overflow-hidden">
+<div class="pointer-events-none absolute -top-14 left-1/2 -translate-x-1/2 w-56 h-28 rounded-full bg-emerald-400/20 blur-2xl"></div>
+<div class="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-emerald-300/25"><span class="text-xs font-semibold">ডিজিটাল ভোটার টোকেন</span></div>
+<div class="relative z-10 mt-3 flex flex-col items-center"><span class="text-[13px] font-semibold text-amber-300/90">টোকেন:</span><h1 id="headerTokenNumber" class="text-[52px] font-bold leading-none text-amber-200 mt-1">—</h1></div>
+</header>
+<div class="relative h-7 bg-white flex items-center">
+<div class="w-5 h-5 rounded-full bg-[#0f172a] -ml-2.5 shrink-0"></div>
+<div class="relative flex-1 mx-1.5 flex items-center"><div class="w-full border-t-2 border-dashed border-slate-200"></div><div id="cutTrail" class="absolute left-0 top-1/2 -translate-y-1/2 h-[2.5px] w-0 bg-gradient-to-r from-emerald-500 to-amber-400 rounded-full"></div><div id="scissorsWrapper" class="absolute top-1/2 left-0 -translate-y-1/2 z-20"><div id="scissorsBadge" class="w-6 h-6 rounded-full bg-white border flex items-center justify-center text-[12px]">✂️</div></div></div>
+<div class="w-5 h-5 rounded-full bg-[#0f172a] -mr-2.5 shrink-0"></div>
+</div>
+<div class="px-4 pb-4 space-y-2.5 bg-white">
+<section class="rounded-2xl bg-slate-50 p-3 border">
+<div class="flex items-start gap-3"><div class="w-11 h-11 rounded-[14px] bg-white flex items-center justify-center border text-[20px]">👤</div><div class="flex-1 min-w-0"><h2 id="voterNameDisplay" class="text-[17px] font-bold">—</h2><p id="voterAreaDisplay" class="text-[11px] text-slate-500 mt-1">—</p></div></div>
+<div class="mt-2.5 pt-2 border-t"><div id="statusBanner" class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-emerald-50 border text-xs font-bold"><span id="statusText">—</span><span id="statusBadgeTag" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white">—</span></div><div class="flex items-center gap-1.5 text-[11px] bg-amber-50 border px-2.5 py-1.5 rounded-xl mt-1.5">🏫 <span id="centerText">—</span></div></div>
+</section>
+<section class="grid grid-cols-2 gap-2">
+<div class="col-span-2 rounded-xl bg-emerald-50 px-3 py-2 border flex items-center justify-between gap-2"><div><span class="text-[10.5px] font-semibold block">ভোটার নং</span><p id="voterNoDisplay" class="text-[15px] font-bold tracking-wider">—</p></div><button onclick="copyVoterId()" class="px-2.5 py-1.5 rounded-lg bg-white border text-[11.5px] font-semibold">📋 কপি</button></div>
+<div class="rounded-xl bg-slate-50 px-3 py-2 border"><span class="text-[10.5px] text-slate-400">পিতার নাম</span><p id="fatherNameDisplay" class="text-[13.5px] font-bold truncate">—</p></div>
+<div class="rounded-xl bg-slate-50 px-3 py-2 border"><span class="text-[10.5px] text-slate-400">মাতার নাম</span><p id="motherNameDisplay" class="text-[13.5px] font-bold truncate">—</p></div>
+<div class="rounded-xl bg-slate-50 px-3 py-2 border"><span class="text-[10.5px] text-slate-400">পেশা</span><p id="professionDisplay" class="text-[13.5px] font-bold truncate">—</p></div>
+<div class="rounded-xl bg-slate-50 px-3 py-2 border"><span class="text-[10.5px] text-slate-400">জন্ম তারিখ</span><p id="dobDisplay" class="text-[13.5px] font-bold">—</p></div>
+<div class="rounded-xl bg-slate-50 px-3 py-2 border"><span class="text-[10.5px] text-slate-400">ইউনিয়ন</span><p id="unionDisplay" class="text-[13px] font-bold truncate">—</p></div>
+<div class="rounded-xl bg-slate-50 px-3 py-2 border"><span class="text-[10.5px] text-slate-400">ওয়ার্ড ও গ্রাম</span><p id="wardVillageDisplay" class="text-[12px] font-bold truncate">—</p></div>
+<div class="col-span-2 rounded-xl bg-slate-50 px-3 py-2 border flex items-center justify-between"><span class="text-xs">🏫 ভোট কেন্দ্র</span><span id="centerBadge" class="text-[11px] font-bold bg-amber-50 border px-2.5 py-0.5 rounded-full">সেট করা নাই</span></div>
+</section>
+<section class="no-print pt-1 space-y-2">
+<div class="grid grid-cols-2 gap-2"><button id="toggleStatusBtn" onclick="toggleToken()" class="py-2.5 rounded-xl bg-rose-50 text-rose-700 border font-bold text-xs">টোকেন দিছি - টিক দাও</button><button onclick="printSlip()" class="py-2.5 rounded-xl bg-amber-400 font-bold text-xs">🖨️ টোকেন স্লিপ প্রিন্ট</button></div>
+<div class="grid grid-cols-3 gap-1.5"><button onclick="showFamily()" class="py-2 rounded-xl bg-slate-100 text-[11px] font-semibold">👨‍👩‍👧 পরিবার</button><button onclick="printOne()" class="py-2 rounded-xl bg-slate-800 text-white text-[11px] font-semibold">ভোটার তথ্য প্রিন্ট</button><button onclick="shareOne()" class="py-2 rounded-xl bg-[#16a34a] text-white text-[11px] font-semibold">WhatsApp শেয়ার</button></div>
+<button onclick="closePop()" class="w-full py-1.5 rounded-xl text-slate-400 font-semibold text-xs">✕ বন্ধ</button>
+</section>
+</div>
+</main>
+</div>
+</div>
+<div class="modal" id="settingsModal" onclick="if(event.target==this)closeSettings()">
+<div class="popup" id="settingsPopup"><div class="handle"></div>
+<h2 style="margin:0">⚙️ সেটিংস</h2><p style="color:#64748b;font-size:13px;margin:4px 0 0">প্রোফাইল, এলাকা, ওয়ার্ড-গ্রাম, ফিল্টার, ভোট কেন্দ্র, টোকেন, Excel</p>
+<button class="btn btn-close" onclick="fillSetup();document.getElementById('setupModal').classList.add('open')" style="margin-top:10px">🏠 আমার এলাকা বদলাও - <span id="settingsAreaBtn">বাঘাসুরা</span></button>
+<div class="settingBox" style="padding:0;border:none;background:transparent">
+<div class="profile-card" style="min-height:0;border-radius:28px;padding:22px 16px 26px;margin:0;width:100%">
+<div class="inner">
+<header class="top"><div class="heading"><svg viewBox="0 0 24 24"><path d="M12 12c2.76 0 5-2.46 5-5.5S14.76 1 12 1 7 3.46 7 6.5 9.24 12 12 12Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z"/></svg><span>১. আমার প্রোফাইল</span></div>
+<button class="edit" type="button" onclick="toggleProfileForm(true)"><svg viewBox="0 0 24 24"><path d="m3 17.25 11.06-11.06 3.75 3.75L6.75 21H3v-3.75ZM20.71 6.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"/></svg>সম্পাদনা</button></header>
+<section class="identity"><div class="avatar-wrap"><div class="avatar" id="profileAvatarBig"><svg viewBox="0 0 100 100"><circle cx="50" cy="31" r="22"/><path d="M7 91c2-24 18-36 43-36s41 12 43 36H7Z"/></svg></div><div class="camera" onclick="document.getElementById('profilePicInput').click()"><svg viewBox="0 0 24 24"><path d="M9 3 7.2 5H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0 2-2h-3.2L15 3H9Zm3 14.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Zm0-2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></div><input type="file" id="profilePicInput" accept="image/*" onchange="uploadProfilePic(event)" style="display:none"></div>
+<div class="person"><h1 id="profileNameBig">প্রোফাইল সেট করো</h1><div class="meta"><svg viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg><span id="profileMetaBig">— • — • —</span></div><div class="meta phone"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.25 1l-2.23 2.2Z"/></svg><span id="profilePhoneBig">—</span></div></div></section>
+<section class="grid">
+<div class="info"><div class="iconbox"><svg class="blue" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm5 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm-3 9h6c-.2-2-1.3-3-3-3s-2.8 1-3 3Zm9-8h4V7h-4v2Zm0 4h4v-2h-4v2Zm0 4h4v-2h-4v2Z"/></svg></div><div><div class="label">জাতীয় পরিচয়পত্র নং</div><div class="value" id="profileNidBig">—</div></div></div>
+<div class="info"><div class="iconbox"><svg viewBox="0 0 24 24"><path d="M9 2h6v3h4a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4V2Zm2 2v3h2V4h-2Zm-1 11-2-2-1.4 1.4L10 18l6-6-1.4-1.4L10 15Z"/></svg></div><div><div class="label">ভোটার নং</div><div class="value" id="profileVoterBig">—</div></div></div>
+<div class="info"><div class="iconbox"><svg class="blue" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9c0-4 3.2-7 8-7s8 3 8 7H4Z"/></svg></div><div><div class="label">পিতা</div><div class="value" id="profileFatherBig">—</div></div></div>
+<div class="info"><div class="iconbox"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9c0-3.8 2.8-6 7-6s7 2.2 7 6H5Z"/></svg></div><div><div class="label">মাতা</div><div class="value" id="profileMotherBig">—</div></div></div>
+<div class="info"><div class="iconbox"><svg class="blue" viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3V2Zm13 8H4v10h16V10ZM7 13h3v3H7v-3Zm6 0h3v3h-3v-3Z"/></svg></div><div><div class="label">ওয়ার্ড</div><div class="value" id="profileWardBig">—</div></div></div>
+<div class="info"><div class="iconbox"><svg viewBox="0 0 24 24"><path d="m2 11 10-9 10 9-1.4 1.5L19 11v10h-6v-6h-2v6H5V11l-1.6 1.5L2 11Z"/></svg></div><div><div class="label">গ্রাম</div><div class="value" id="profileVillageBig">—</div></div></div>
+</section>
+<section class="contact"><div class="iconbox"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.25 1l-2.23 2.2Z"/></svg></div><div class="contact-info"><div class="contact-label">মোবাইল</div><div class="number" id="profilePhoneBig2">—</div></div><div class="divider"></div><div class="active"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6Z"/></svg>সক্রিয়</div></section>
+<div id="profileForm" style="display:none;margin-top:14px"><input id="profileSearch" placeholder="🔍 তোমার নাম লিখো..." oninput="searchProfile()"><div class="miniList" id="profileResults"></div><div style="display:flex;gap:8px;margin-top:8px"><input id="profilePhone" placeholder="📞 মোবাইল নম্বর - 017..."><input id="profileWard" placeholder="ওয়ার্ড" style="width:110px"></div><div style="display:flex;gap:8px"><button class="btn btn-green" onclick="saveProfileExtra()" style="flex:1;padding:11px">💾 সেভ করো + বন্ধ করো</button><button class="btn btn-close" onclick="toggleProfileForm(false)" style="flex:1;padding:11px">✖️ বাতিল</button></div></div>
+<div id="profileEditBtnWrap" style="display:none"></div>
+<div id="profileDetails" style="display:none"></div>
+<div id="profileAvatar" style="display:none"></div>
+<div id="profileName" style="display:none"></div>
+<div id="profileSub" style="display:none"></div>
+</div></div>
+</div>
+<div class="settingBox" style="background:linear-gradient(135deg,#fdf2f8,#fce7f3);border-color:#fbcfe8">
+<h3>🏘️ ওয়ার্ড ও গ্রাম সেটআপ</h3>
+<div id="wardVillageClosed" style="display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;padding:12px;border-radius:12px;cursor:pointer" onclick="toggleWardVillage(true)"><div><b>🏘️ ওয়ার্ড ও গ্রাম সেটআপ</b><br><small style="color:#64748b" id="wardVillageClosedSub">ওয়ার্ড বানাইতে / গ্রাম যোগ করতে ক্লিক করো</small></div><button style="background:#0f172a;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit">✏️ এডিট</button></div>
+<div id="wardVillageOpen" style="display:none;margin-top:10px"><p style="font-size:12px;color:#64748b;margin:0">আগে ওয়ার্ড বানাও, তারপর ওই ওয়ার্ডে গ্রাম যোগ করো।</p><label style="font-size:13px;font-weight:600">নতুন ওয়ার্ডের নাম</label><div style="display:flex;gap:8px"><input id="newWardName" placeholder="যেমন: ০১নং ওয়ার্ড" style="flex:1"><button onclick="addWard()" style="background:#0f172a;color:#fff;border:none;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ ওয়ার্ড</button></div><label style="font-size:13px;font-weight:600">ওয়ার্ড বাছো → গ্রাম যোগ করো</label><select id="villageWardSelect"></select><div style="display:flex;gap:8px"><input id="newVillageName" placeholder="যেমন: ফতেহপুর" style="flex:1"><button onclick="addVillage()" style="background:#059669;color:#fff;border:none;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ গ্রাম</button></div><div id="wardVillageList" style="margin-top:10px"></div><div style="display:flex;gap:8px"><button class="btn btn-green" onclick="saveWardVillage()" style="flex:1;padding:12px">💾 সেভ করো</button><button class="btn btn-close" onclick="toggleWardVillage(false)" style="flex:1;padding:12px">✖️ বন্ধ</button></div></div>
+</div>
+<div class="settingBox" style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#a7f3d0">
+<h3>📍 ফিল্টার - কোন এলাকা দেখবা?</h3>
+<div id="areaClosed" style="display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;padding:12px;border-radius:12px;cursor:pointer" onclick="toggleArea(true)"><div><b id="areaCurrent">🌍 পুরা ইউনিয়ন</b><br><small id="areaCurrentSub" style="color:#64748b">সব ওয়ার্ড • সব গ্রাম দেখতেছো</small></div><button style="background:#0f172a;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit">✏️ এডিট</button></div>
+<div id="areaOpen" style="display:none;margin-top:10px"><label style="font-size:13px;font-weight:600">ইউনিয়ন</label><input id="filterUnionLabel" value="বাঘাসুরা ইউনিয়ন" readonly style="background:#e2e8f0;color:#475569;font-weight:700"><label style="font-size:13px;font-weight:600">ওয়ার্ড বাছো</label><select id="setWard" onchange="onWardChange()"></select><label style="font-size:13px;font-weight:600">গ্রাম বাছো</label><select id="setVillage"></select><p id="filterPreview" style="font-size:13px;font-weight:600;color:#059669;margin:8px 0 0"></p><div style="display:flex;gap:8px"><button class="btn btn-green" onclick="saveFilter()" style="flex:1;padding:12px">✅ ফিল্টার সেভ করো</button><button class="btn btn-close" onclick="toggleArea(false)" style="flex:1;padding:12px">✖️ বাতিল</button></div><button class="btn btn-close" onclick="clearFilter()" style="padding:11px">🌍 পুরা ইউনিয়ন দেখাও</button></div>
+</div>
+<div class="settingBox" style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#bfdbfe">
+<h3>🏫 ভোট কেন্দ্রের নাম লিখুন</h3>
+<div id="centerClosed" style="display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;padding:12px;border-radius:12px;cursor:pointer" onclick="toggleCenterEditor(true)"><div><b>🏫 ভোট কেন্দ্রের নাম লিখুন</b><br><small style="color:#64748b" id="centerClosedSub">এখনো কোনো কেন্দ্র সেট করা হয় নাই</small></div><button style="background:#0f172a;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit">✏️ এডিট</button></div>
+<div id="centerOpen" style="display:none;margin-top:10px"><label style="font-size:13px;font-weight:600">ওয়ার্ড বাছো</label><select id="centerWard" onchange="onCenterWardChange()"></select><input id="centerName" placeholder="🏫 ভোট কেন্দ্রের নাম লিখুন"><input id="centerRoom" placeholder="🚪 কক্ষ / বুথ নং"><input id="centerAddress" placeholder="📍 কেন্দ্রের ঠিকানা"><div style="display:flex;gap:8px"><button class="btn btn-green" onclick="saveCenter()" style="flex:1;padding:12px">💾 সেভ করো</button><button class="btn btn-close" onclick="toggleCenterEditor(false)" style="flex:1;padding:12px">✖️ বন্ধ</button></div><div id="centerList" style="margin-top:10px"></div></div>
+</div>
+<div class="settingBox" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fde68a">
+<h3>🎫 টোকেন এডিটর</h3>
+<div id="tokenClosed" style="display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;padding:12px;border-radius:12px;cursor:pointer" onclick="toggleTokenEditor(true)"><div><b>🎫 টোকেন ডিজাইন এডিট করো</b><br><small style="color:#64748b">ভাউচারে ক্লিক কইরা লেখা / ছবি / প্রতীক বদলাও</small></div><button style="background:#0f172a;color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit">✏️ এডিট</button></div>
+<div id="tokenOpen" style="display:none;margin-top:10px"><div class="tokenPreview" id="tokenPreview" style="background:#fff;border:2px dashed #f59e0b"></div><div style="display:flex;gap:8px"><button class="btn btn-green" onclick="saveTokenSettings()" style="flex:1;padding:12px">💾 টোকেন ডিজাইন সেভ করো</button><button class="btn btn-close" onclick="toggleTokenEditor(false)" style="flex:1;padding:12px">✖️ বন্ধ</button></div><input type="file" id="candPicInput" accept="image/*" style="display:none" onchange="uploadCandPic(event)"><input type="file" id="symbolPicInput" accept="image/png,image/*" style="display:none" onchange="uploadSymbolPic(event)"></div>
+</div>
+<div class="settingBox">
+<h3>📊 ভোটার লিস্ট - Excel আপলোড</h3>
+<p style="font-size:12px;color:#64748b;margin:0">কলাম: ক্রমিক | নাম | ভোটার নং | পিতা | মাতা | পেশা | জন্ম | ঠিকানা | ওয়ার্ড | গ্রাম</p>
+<label class="fileBtn">📂 Excel ফাইল বাছো<input type="file" id="excelFile" accept=".xlsx,.xls,.csv" onchange="uploadExcel(event)" style="display:none"></label>
+<p id="excelStatus" style="font-size:12px;color:#059669;font-weight:600"></p>
+<button class="btn btn-close" onclick="resetVoters()">↩️ আগের লিস্ট ফিরায়া আনো</button>
+</div>
+<a href="https://sabithafizzi.vercel.app/" target="_blank" class="devCardExact">
+<div class="devLeft"><label id="devPhotoBox" onclick="event.stopPropagation();event.preventDefault()"><img src="dev-photo.png" alt="Sabit Hafizzi"><input type="file" accept="image/*" onchange="uploadDevPhoto(event)" style="display:none"></label></div>
+<div class="devRight"><div class="devLabel">DEVELOPER</div><div class="devSignWrap"><img src="signature.png" alt="Sabit Hafizzi"></div><div class="devSontan">আমি আপনাদেরই সন্তান</div></div>
+</a>
+<button class="btn btn-close" onclick="closeSettings()">✖️ বন্ধ</button>
+</div>
+</div>
+<div class="modal" id="setupModal" style="align-items:center">
+<div class="popup" style="border-radius:28px;animation:popIn .4s ease">
+<div style="text-align:center"><div style="font-size:44px">🇧🇩</div><h2 style="margin:6px 0 4px">তোমার এলাকা বাছো</h2><p style="color:#64748b;font-size:13px;margin:0">একবার সেট করলেই অ্যাপ তোমার ইউনিয়নের হয়ে যাইবো</p></div>
+<label style="font-size:13px;font-weight:700;display:block;margin-top:14px">১. বিভাগ বাছো</label><select id="setupDiv" onchange="onSetupDiv(false)" style="width:100%;padding:13px;border:2px solid #e2e8f0;border-radius:12px;font-family:inherit;font-size:14px;margin-top:6px"></select>
+<label style="font-size:13px;font-weight:700;display:block;margin-top:10px">২. জেলা বাছো</label><select id="setupDist" onchange="onSetupDist(false)" style="width:100%;padding:13px;border:2px solid #e2e8f0;border-radius:12px;font-family:inherit;font-size:14px;margin-top:6px"></select>
+<label style="font-size:13px;font-weight:700;display:block;margin-top:10px">৩. উপজেলা বাছো</label><select id="setupUpa" onchange="onSetupUpa(false)" style="width:100%;padding:13px;border:2px solid #e2e8f0;border-radius:12px;font-family:inherit;font-size:14px;margin-top:6px"></select>
+<label style="font-size:13px;font-weight:700;display:block;margin-top:10px">৪. ইউনিয়ন বাছো</label><select id="setupUni" style="width:100%;padding:13px;border:2px solid #e2e8f0;border-radius:12px;font-family:inherit;font-size:14px;margin-top:6px"></select>
+<input id="setupUniCustom" placeholder="✏️ লিস্টে না থাকলে এখানে ইউনিয়নের নাম লিখো" style="width:100%;padding:13px;border:2px dashed #f59e0b;border-radius:12px;font-family:inherit;font-size:14px;margin-top:8px">
+<button class="btn btn-green" onclick="saveSetup()" style="padding:14px">✅ আমার এলাকা সেভ করো</button>
+</div>
+</div>
+<div id="printArea"></div>
+<div class="footer" id="mainFooter">✦ ইউনিয়ন ভোটার প্যানেল • Developer: সাবিত হাফিজ্জী ✦</div>
+<script src="bd-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
