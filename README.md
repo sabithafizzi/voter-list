@@ -12,12 +12,12 @@
 <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img src="badge-apk.png" alt="Download APK" width="190"></a>
   </p>
   <p align="center">
-  <img src="badges/badge-android.png" width="49%">
-  <img src="badges/badge-release.png" width="49%"><br>
-  <img src="badges/badge-downloads.png" width="49%">
-  <img src="badges/badge-license.png" width="49%"><br>
-  <img src="badges/badge-signed.png" width="49%">
-  <img src="badges/badge-offline.png" width="49%">
+  <img src="badges/badge-android.png" height="32">
+  <img src="badges/badge-release.png" height="32"><br>
+  <img src="badges/badge-downloads.png" height="32">
+  <img src="badges/badge-license.png" height="32"><br>
+  <img src="badges/badge-signed.png" height="32">
+  <img src="badges/badge-offline.png" height="32">
 </p>
 
   <p>
