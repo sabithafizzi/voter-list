@@ -13,7 +13,8 @@
   <p>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0+-3DDC84?style=flat-square&logo=android" height="32">
   <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/sabithafizzi/voter-list?style=flat-square" height="32"></a>
-  <a href="https://github.com/sabithafizzi/voter-list/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/sabithafizzi/voter-list/total?style=flat-square" height="32"></a>
+  <a href="https://github.com/sabithafizzi/voter-list/releases"><img alt="GitHub Downloads" src="https://img.shields.io/github/downloads/sabithafizzi/voter-list/total?style=flat-square&label=GitHub%20Downloads" height="32"></a>
+  <a href="https://voter-list-bice.vercel.app/"><img alt="Website Installs" src="https://voter-list-bice.vercel.app/api/badge" height="32"></a>
   <a href="License"><img alt="License" src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" height="32"></a>
   <img alt="Offline" src="https://img.shields.io/badge/100%25-Offline-orange?style=flat-square" height="32">
   </p>
@@ -197,5 +198,7 @@ It is distributed under the **MIT License**.
 
 <div align="center">
   <br><br>
+  <img src="public/app/signature.png" alt="Sabit Hafizzi Signature" width="180">
+  <br>
   <sub>Made with ❤️ by Sabit Hafizzi</sub>
 </div>
