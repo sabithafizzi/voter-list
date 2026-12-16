@@ -24,13 +24,7 @@
     No account, no internet needed after install - search voter, see details & token instantly.
   </p>
 
-  ## Views (websiteview)
-
-<p align="center">
-  <img src="https://voter-list-bice.vercel.app/api/views-chart" width="100%">
-</p>
-
-
+  
 <p>
     <a href="https://github.com/sabithafizzi/voter-list/releases"><b>Download APK</b></a> ·
     <a href="#features"><b>Features</b></a> ·
@@ -200,6 +194,12 @@ It is distributed under the **MIT License**.
 <a href="https://github.com/sabithafizzi/voter-list/stargazers">
   <img alt="Star history" src="https://img.shields.io/github/stars/sabithafizzi/voter-list?style=social" width="100%">
 </a>
+
+## Views (websiteview)
+
+<p align="center">
+  <img src="https://voter-list-bice.vercel.app/api/views-chart" width="100%">
+</p>
 
 ---
 
