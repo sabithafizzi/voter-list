@@ -205,7 +205,7 @@ It is distributed under the **MIT License**.
 
 <div align="center">
   <br><br>
-  <img src="public/app/signature.png" alt="Sabit Hafizzi Signature" width="180">
+  <img src="public/app/signature.png" alt="Sabit Hafizzi Signature" width="260">
   <br>
   <sub>Made with ❤️ by Sabit Hafizzi</sub>
 </div>
