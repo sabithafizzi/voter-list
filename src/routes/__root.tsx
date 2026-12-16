@@ -133,6 +133,7 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  useEffect(()=>{ fetch('/api/views').catch(()=>{}) },[])
   const { queryClient } = Route.useRouteContext();
 
   return (

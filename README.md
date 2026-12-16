@@ -202,3 +202,9 @@ It is distributed under the **MIT License**.
   <br>
   <sub>Made with ❤️ by Sabit Hafizzi</sub>
 </div>
+
+## Views (websiteview)
+
+<p align="center">
+  <img src="https://voter-list-bice.vercel.app/api/views-chart" width="100%">
+</p>
