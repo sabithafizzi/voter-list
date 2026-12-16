@@ -24,7 +24,14 @@
     No account, no internet needed after install - search voter, see details & token instantly.
   </p>
 
-  <p>
+  ## Views (websiteview)
+
+<p align="center">
+  <img src="https://voter-list-bice.vercel.app/api/views-chart" width="100%">
+</p>
+
+
+<p>
     <a href="https://github.com/sabithafizzi/voter-list/releases"><b>Download APK</b></a> ·
     <a href="#features"><b>Features</b></a> ·
     <a href="#screenshots"><b>Screenshots</b></a> ·
@@ -203,8 +210,3 @@ It is distributed under the **MIT License**.
   <sub>Made with ❤️ by Sabit Hafizzi</sub>
 </div>
 
-## Views (websiteview)
-
-<p align="center">
-  <img src="https://voter-list-bice.vercel.app/api/views-chart" width="100%">
-</p>
