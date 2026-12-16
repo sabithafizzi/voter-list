@@ -198,7 +198,7 @@ It is distributed under the **MIT License**.
 ## Views (websiteview)
 
 <p align="center">
-  <img src="https://voter-list-bice.vercel.app/api/views-chart" width="100%">
+  <img src="https://voter-list-bice.vercel.app/api/views-chart?v=5" width="100%">
 </p>
 
 ---
