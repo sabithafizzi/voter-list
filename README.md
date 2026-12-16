@@ -12,12 +12,12 @@
 <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img src="badge-apk.png" alt="Download APK" width="190"></a>
   </p>
   <p align="center">
-  <img src="badges/badge-android.png" height="32">
-  <img src="badges/badge-release.png" height="32"><br>
-  <img src="badges/badge-downloads.png" height="32">
-  <img src="badges/badge-license.png" height="32"><br>
-  <img src="badges/badge-signed.png" height="32">
-  <img src="badges/badge-offline.png" height="32">
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=android" width="49%">
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=release" width="49%"><br>
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=downloads" width="49%">
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=license" width="49%"><br>
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=signed" width="49%">
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=offline" width="49%">
 </p>
 
   <p>
