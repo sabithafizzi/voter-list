@@ -1,65 +1,77 @@
 <div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="Assets/banner.png">
+    <img alt="Baghasura Union Voter List - Offline Voter Search & Token App" src="Assets/banner.png" width="100%">
+  </picture>
 
-  <h1>🗳️ Voter List</h1>
-
-  <h3>A fast, simple and privacy-friendly way to find your voter information.</h3>
+  <h3>Baghasura Union Voter List - Offline voter search, token & details app.</h3>
 
   <p>
-    <a href="https://github.com/SABITHAFIZZI/voter-list/releases/latest"><img alt="Get it on GitHub" src="https://img.shields.io/badge/Get_it_on-GitHub-black?style=for-the-badge&logo=github" height="40"></a>
-    <a href="https://voter-list-bice.vercel.app/"><img alt="Open Web App" src="https://img.shields.io/badge/Open-Web_App-green?style=for-the-badge" height="40"></a>
+  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Get it on GitHub" src="https://img.shields.io/badge/Get_it_on-GitHub-black?style=for-the-badge&logo=github" height="60"></a>
+  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Download APK" src="https://img.shields.io/badge/Download-APK-green?style=for-the-badge&logo=android" height="60"></a>
   </p>
   <p>
-    <img alt="PWA" src="https://img.shields.io/badge/PWA-Installable-blue?style=flat-square" height="28">
-    <a href="https://github.com/SABITHAFIZZI/voter-list/releases"><img alt="Latest release" src="https://img.shields.io/badge/Release-Latest-success?style=flat-square" height="28"></a>
-    <a href="#-license--copyright"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-orange?style=flat-square" height="28"></a>
+  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0+-3DDC84?style=flat-square&logo=android" height="32">
+  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/sabithafizzi/voter-list?style=flat-square" height="32"></a>
+  <a href="https://github.com/sabithafizzi/voter-list/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/sabithafizzi/voter-list/total?style=flat-square" height="32"></a>
+  <a href="License"><img alt="License" src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" height="32"></a>
+  <img alt="Offline" src="https://img.shields.io/badge/100%25-Offline-orange?style=flat-square" height="32">
   </p>
 
   <p>
-    Voter List is a PWA built with React, Vite and TypeScript.<br>
-    It opens directly in the app — no accounts, no tracking, no hassle.
+    Baghasura Union Voter List is built for fast offline search.<br>
+    No account, no internet needed after install - search voter, see details & token instantly.
   </p>
 
   <p>
-    <a href="https://voter-list-bice.vercel.app/"><b>Open App</b></a> ·
-    <a href="https://voter-list-bice.vercel.app/app/"><b>Go to /app/</b></a> ·
-    <a href="#-support-development"><b>Donate</b></a> ·
-    <a href="#translations"><b>Translations</b></a>
+    <a href="https://github.com/sabithafizzi/voter-list/releases"><b>Download APK</b></a> ·
+    <a href="#features"><b>Features</b></a> ·
+    <a href="#screenshots"><b>Screenshots</b></a> ·
+    <a href="#support--donations"><b>Donate</b></a> ·
+    <a href="#translate"><b>Translations</b></a>
   </p>
 </div>
 
 ---
 
-## Why Voter List?
+## Why This App?
 
-Most voter lookup sites are slow, full of ads, and hard to use on a small phone. You either wait for heavy pages to load, or you get lost in confusing menus.
+Most voter lists are PDF / paper based. Finding one voter takes too much time, and you need internet / computer every time.
 
-Voter List gives you the simple thing. Open it, search, see your result. It installs like an app, opens straight into the app, and updates itself automatically. No account, no tracking.
+This app gives you both speed + offline. Search by name / voter number / serial, see full details & token in one tap. All data stays on your phone.
 
 ---
 
 ## Features
 
-### Search / খোঁজা
-- Search by name, voter number / NID
-- Clean, easy-to-read result list
-- Works smoothly on small phones, one-hand friendly
+### Search
+- Fast search by Name, Voter Number, Serial / Form Number
+- Smart filtering - type a few letters and get results instantly
+- Works 100% offline - no internet needed after install
+- Recent searches saved locally
 
-### App Experience
-- One-click install from the landing page
-- Installed app opens directly to `/app/`, not the landing page
-- Home screen icon, full-screen app-like feel
-- Updates come automatically, no re-download needed
+### Voter Details & Token
+- Full voter profile - Name, Father Name, Mother Name, Date of Birth
+- Voter Number, Serial, Center / Booth info
+- One-tap Token view - clean, printable token format
+- Copy / Share voter details easily
 
-### Appearance
-- Mobile-first, clean and fast design
-- Works well on small screens
-- Ready for Dark / Light structure
+### Home & Library
+- Clean home with full voter list
+- Center-wise / Ward-wise browsing
+- Favorites / Saved voters
+- Continue / Recent viewed list
 
 ### Privacy
 - No account required
 - No ads, analytics, or tracking
-- Search data is not saved on a server to profile you
-- View-only app — it does not edit / delete voter data
+- All data stored locally on your device
+- Export or delete everything at any time
+
+### Appearance
+- Light & Dark mode
+- Clean, modern UI - built for fast use in field
+- Large readable text for token & details
 
 ---
 
@@ -68,106 +80,122 @@ Voter List gives you the simple thing. Open it, search, see your result. It inst
 <div align="center">
   <table>
     <tr>
-      <td align="center"><b>Landing</b><br><img src="Assets/Landing.jpeg" width="240"></td>
-      <td align="center"><b>Search</b><br><img src="Assets/Search.jpeg" width="240"></td>
-      <td align="center"><b>Result</b><br><img src="Assets/Result.jpeg" width="240"></td>
+      <td align="center"><b>Landing</b><br><img src="Assets/Landing.jpg" width="240"></td>
+      <td align="center"><b>Home</b><br><img src="Assets/Home.jpg" width="240"></td>
+      <td align="center"><b>Token</b><br><img src="Assets/Token.jpg" width="240"></td>
     </tr>
   </table>
   <details>
     <summary><b>More screenshots</b></summary>
     <table>
       <tr>
-        <td align="center"><b>Installed App</b><br><img src="Assets/App.jpeg" width="240"></td>
-        <td align="center"><b>Dark Mode</b><br><img src="Assets/Dark.jpeg" width="240"></td>
-        <td align="center"><b>About</b><br><img src="Assets/About.jpeg" width="240"></td>
+        <td align="center"><b>Settings</b><br><img src="Assets/Settings.jpg" width="240"></td>
+        <td align="center"><b>Profile</b><br><img src="Assets/Profile.jpg" width="240"></td>
+        <td align="center"><b>Developer</b><br><img src="Assets/Developer.png" width="240"></td>
       </tr>
     </table>
   </details>
 </div>
 
 ---
-
 ## Download
 
 ### Stable Release
 
 <div align="center">
-  <a href="https://voter-list-bice.vercel.app/"><img alt="Open Web App" src="https://img.shields.io/badge/Open-Web_App-green?style=for-the-badge" height="50"></a>
+  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Get it on GitHub" src="https://img.shields.io/badge/Get_it_on-GitHub-black?style=for-the-badge&logo=github" height="60"></a>
+  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Download APK" src="https://img.shields.io/badge/Download-APK-green?style=for-the-badge&logo=android" height="60"></a>
 </div>
 
-#### Which install should I use?
+#### Which APK should I download?
 
-| Your device | How to install |
+| Your device | APK |
 | :--- | :--- |
-| Android (Chrome) | Landing থেকে **ইনস্টল করুন** |
-| iPhone (Safari) | Share → Add to Home Screen |
-| Desktop (Chrome / Edge) | Address bar এর Install আইকন |
+| Most phones and tablets (64-bit, `arm64-v8a`) | `app-arm64-v8a.apk` |
+| Older 32-bit phones (`armeabi-v7a`) | `app-armeabi-v7a.apk` |
+| Any device (universal, larger download) | `app.apk` |
 
-- **Not sure?** Chrome এ ল্যান্ডিং খুলে **ইনস্টল করুন** চাপ দিলেই হইবো।
-- **PWA:** ইনস্টল হইলে অ্যাপ সরাসরি `/app/` খুলে।
+- **Not sure?** `app-arm64-v8a.apk` works on almost every phone. `app.apk` works on all of them.
+- `checksums.txt` in each release lists the SHA-256 of every APK.
+
+### Nightly Build
+> ⚠️ Nightly builds are unstable and may contain bugs. Use at your own risk.
+
+Nightly is built from every commit to `main`. It installs next to the stable app as a separate app, keeps its own data.
+
+<div align="center">
+  <a href="https://github.com/sabithafizzi/voter-list/releases/tag/nightly"><img alt="Try the Nightly build" src="https://img.shields.io/badge/Try-Nightly-orange?style=for-the-badge" height="60"></a>
+</div>
 
 ### Requirements
-**Minimum Requirement:** Modern browser + Internet
-Chrome / Edge / Safari এর নতুন ভার্সন হলেই চলবো।
+**Minimum Requirement:** Android 8.0+
+<a id="cert"></a>
+### Verifying Authenticity
+To ensure the authenticity of the APK and verify it has not been tampered with, you can check the signing certificate fingerprint using tools like [AppVerifier](https://github.com/soupslurpr/AppVerifier).
+
+**Release Certificate SHA-256 Fingerprint:**
+`ADD-YOUR-SHA256-HERE`
 
 ---
 
-<a id="-support-development"></a>
+<a id="support--donations"></a>
 ## 💰 Support Development
 
-Voter List is a free and open-source project. If it helped you, consider supporting it so it stays alive and keeps improving.
+This is a free and open-source project. Keeping this project alive relies entirely on community support.
 
-**Support:** bKash / Nagad / Rocket — লিংক পরে যোগ করা হবে
+**The easiest way to support is by starring the repo & sharing it.**
 
-*Your support helps me maintain the project and add new features!*
+<br>
+
+**Prefer to send support directly?**
+Contact via Developer page inside the app.
+
+*Your support helps me maintain the project and add amazing new features!*
 
 ---
 
 ## 🙏 Acknowledgments
 
-Voter List stands on the shoulders of giants. Special thanks to:
+This app stands on the shoulders of giants. Special thanks to:
 
-*   **[React](https://react.dev/):** For the UI.
-*   **[Vite](https://vite.dev/):** For fast dev and build.
-*   **[Tailwind CSS](https://tailwindcss.com/):** For styling.
-*   **[Vercel](https://vercel.com/):** For hosting.
-*   **[Flow](https://github.com/Flow-Tube/Flow):** For README inspiration.
+*   **[Baghasura Union Community]:** For testing, feedback & support in the field.
+*   **[Android]:** For the platform & tools.
+*   **[Material Design 3]:** For the design system and guidelines.
 
 ---
 
 <div align="center">
 
-<a id="translations"></a>
+<a id="translate"></a>
 ## Translations
-Help translate Voter List into your language!
+Help translate this app into your language!
 
-*বাংলা + English এখন সাপোর্টেড। নতুন ভাষা যোগ করতে Pull Request দাও।*
-
+[![Translation status](https://img.shields.io/badge/Translations-Help_Wanted-blue?style=flat-square)](https://github.com/sabithafizzi/voter-list/issues)
 </div>
 
 ---
 
 ## 📄 License & Copyright
 
-**Voter List** is Free Software: You can use, study, share, and improve it at your will.
-It is distributed under the **GNU General Public License v3 (GPLv3)**.
+**Baghasura Union Voter List** is Free Software: You can use, study, share, and improve it at your will.
+It is distributed under the **MIT License**.
 
-**Copyright © 2026 Sabit Hafizzi**
+**Copyright © 2025-2026 Sabit Hafizzi**
 
 > 🚨 **For Developers:**
-> This license requires that any project using Voter List's source code must also be **Open Source** under the GPLv3 license. You may not use this code in a proprietary or closed-source application.
+> This license requires that any project using this source code must also follow the same license terms.
 
 ---
 
 ## Star History
 
-<a href="https://github.com/SABITHAFIZZI/voter-list/stargazers">
-  <img alt="Star history of Voter List" src="https://api.star-history.com/svg?repos=SABITHAFIZZI/voter-list&type=Date" width="100%">
+<a href="https://github.com/sabithafizzi/voter-list/stargazers">
+  <img alt="Star history" src="https://img.shields.io/github/stars/sabithafizzi/voter-list?style=social" width="100%">
 </a>
 
 ---
 
 <div align="center">
-  <br>
+  <br><br>
   <sub>Made with ❤️ by Sabit Hafizzi</sub>
 </div>
