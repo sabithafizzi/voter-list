@@ -106,8 +106,8 @@ This app gives you both speed + offline. Search by name / voter number / serial,
 ### Stable Release
 
 <div align="center">
-  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Get it on GitHub" src="https://img.shields.io/badge/Get_it_on-GitHub-black?style=for-the-badge&logo=github" height="60"></a>
-  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Download APK" src="https://img.shields.io/badge/Download-APK-green?style=for-the-badge&logo=android" height="60"></a>
+  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"></a>
+  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"></a>
 </div>
 
 #### Which APK should I download?
@@ -127,7 +127,7 @@ This app gives you both speed + offline. Search by name / voter number / serial,
 Nightly is built from every commit to `main`. It installs next to the stable app as a separate app, keeps its own data.
 
 <div align="center">
-  <a href="https://github.com/sabithafizzi/voter-list/releases/tag/nightly"><img alt="Try the Nightly build" src="https://img.shields.io/badge/Try-Nightly-orange?style=for-the-badge" height="60"></a>
+  <a href="https://github.com/sabithafizzi/voter-list/releases/tag/nightly"></a>
 </div>
 
 ### Requirements
@@ -193,7 +193,6 @@ It is distributed under the **MIT License**.
 ## Star History
 
 <a href="https://github.com/sabithafizzi/voter-list/stargazers">
-  <img alt="Star history" src="https://img.shields.io/github/stars/sabithafizzi/voter-list?style=social" width="100%">
 </a>
 
 ## Views (websiteview)
