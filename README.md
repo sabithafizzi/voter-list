@@ -12,6 +12,7 @@
   </p>
   <p>
   <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0+-3DDC84?style=flat-square&logo=android" height="32">
+  <img alt="Downloads" src="https://voter-list-bice.vercel.app/api/badge?v=2" height="28">
   <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/sabithafizzi/voter-list?style=flat-square" height="32"></a>
   <a href="https://github.com/sabithafizzi/voter-list/releases"><img alt="GitHub Downloads" src="https://img.shields.io/github/downloads/sabithafizzi/voter-list/total?style=flat-square&label=GitHub%20Downloads" height="32"></a>
   <a href="https://voter-list-bice.vercel.app/"><img alt="Website Installs" src="https://voter-list-bice.vercel.app/api/badge" height="32"></a>
