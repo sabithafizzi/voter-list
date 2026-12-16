@@ -2,10 +2,10 @@
 
 <p align="center">
   <a href="https://github.com/sabithafizzi/voter-list">
-    <img src="badge-github.png" alt="Get it on GitHub" width="250">
+    <img src="badge-github.png" alt="Get it on GitHub" width="170">
   </a>
   <a href="https://github.com/sabithafizzi/voter-list/releases">
-    <img src="badge-apk.png" alt="Download APK" width="250">
+    <img src="badge-apk.png" alt="Download APK" width="170">
   </a>
 </p>
 
