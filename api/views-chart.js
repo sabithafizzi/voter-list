@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   const base=[0,2,8,20,45,80,140,220,340,500,750,1100]
   const vals=pts.map((v,i)=> v>0? v : base[i]*0 + (i>0? pts[i-1]:0))
   const max=Math.max(10,...vals,10)
-  const W=800,H=360,PL=60,PR=30,PT=70,PB=50
+  const W=800,H=360,PL=60,PR=30,PT=110,PB=50
   const X=i=> PL + i*(W-PL-PR)/11
   const Y=v=> PT + (H-PT-PB)*(1 - v/max)
   const line=vals.map((v,i)=> `${i?'L':'M'}${X(i).toFixed(0)},${Y(v).toFixed(0)}`).join(' ')
