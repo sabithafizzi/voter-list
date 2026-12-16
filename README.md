@@ -11,14 +11,13 @@
   <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Download APK" src="https://img.shields.io/badge/Download-APK-green?style=for-the-badge&logo=android" height="60"></a>
   </p>
   <p>
-  <img alt="Android 8.0+" src="https://img.shields.io/badge/Android-8.0+-3DDC84?style=flat-square&logo=android" height="32">
-  <img alt="Downloads" src="https://voter-list-bice.vercel.app/api/badge?v=2" height="28">
-  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/sabithafizzi/voter-list?style=flat-square" height="32"></a>
-  <a href="https://github.com/sabithafizzi/voter-list/releases"><img alt="GitHub Downloads" src="https://img.shields.io/github/downloads/sabithafizzi/voter-list/total?style=flat-square&label=GitHub%20Downloads" height="32"></a>
-  <a href="https://voter-list-bice.vercel.app/"><img alt="Website Installs" src="https://voter-list-bice.vercel.app/api/badge" height="32"></a>
-  <a href="License"><img alt="License" src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" height="32"></a>
-  <img alt="Offline" src="https://img.shields.io/badge/100%25-Offline-orange?style=flat-square" height="32">
-  </p>
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=android" height="40">
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=release" height="40">
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=downloads" height="40"><br>
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=license" height="40">
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=signed" height="40">
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=offline" height="40">
+</p>
 
   <p>
     Baghasura Union Voter List is built for fast offline search.<br>
