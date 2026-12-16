@@ -10,14 +10,19 @@
   <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Get it on GitHub" src="https://img.shields.io/badge/Get_it_on-GitHub-black?style=for-the-badge&logo=github" height="60"></a>
   <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Download APK" src="https://img.shields.io/badge/Download-APK-green?style=for-the-badge&logo=android" height="60"></a>
   </p>
-  <p>
+  <table align="center"><tr><td>
   <img src="https://voter-list-bice.vercel.app/api/badge?t=android" height="40">
+</td><td>
   <img src="https://voter-list-bice.vercel.app/api/badge?t=release" height="40">
-  <img src="https://voter-list-bice.vercel.app/api/badge?t=downloads" height="40"><br>
+</td></tr><tr><td>
+  <img src="https://voter-list-bice.vercel.app/api/badge?t=downloads" height="40">
+</td><td>
   <img src="https://voter-list-bice.vercel.app/api/badge?t=license" height="40">
+</td></tr><tr><td>
   <img src="https://voter-list-bice.vercel.app/api/badge?t=signed" height="40">
+</td><td>
   <img src="https://voter-list-bice.vercel.app/api/badge?t=offline" height="40">
-</p>
+</td></tr></table>
 
   <p>
     Baghasura Union Voter List is built for fast offline search.<br>
