@@ -1,4 +1,14 @@
 <div align="center">
+
+<p align="center">
+  <a href="https://github.com/sabithafizzi/voter-list">
+    <img src="badge-github.png" alt="Get it on GitHub" width="250">
+  </a>
+  <a href="https://github.com/sabithafizzi/voter-list/releases">
+    <img src="badge-apk.png" alt="Download APK" width="250">
+  </a>
+</p>
+
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="Assets/banner.png">
     <img alt="Baghasura Union Voter List - Offline Voter Search & Token App" src="Assets/banner.png" width="100%">
