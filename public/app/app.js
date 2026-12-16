@@ -58,7 +58,7 @@ function normSearch(s){
   s=s.replace(/য়/g,'য়');
   return s;
 }
-function isSameWard(a,b){ return norm(a)===norm(b) || norm(a).includes(norm(b)) || norm(b).includes(norm(a)); }
+function isSameWard(a,b){ return norm(a)===norm(b) || norm(a).includes(norm(b)) || norm(b).includes(a); }
 function isSameVillage(a,b){ if(!b||b==='all') return true; let na=norm(a), nb=norm(b); return na===nb || na.includes(nb) || nb.includes(na); }
 let villageToWard={}; Object.keys(WARDS).forEach(w=>WARDS[w].forEach(v=>villageToWard[v]=w));
 villageToWard["বাঘাসুরা"]="০৭নং ওয়ার্ড"; villageToWard["বাঘাসুরা পূর্ব"]="০৭নং ওয়ার্ড"; villageToWard["সাতপাড়িয়া"]="০৬নং ওয়ার্ড";
@@ -292,11 +292,11 @@ function onSetupUpa(isFirst){
 }
 function saveSetup(){
   let divEl=document.getElementById('setupDiv'), distEl=document.getElementById('setupDist'), upaEl=document.getElementById('setupUpa'), uniEl=document.getElementById('setupUni');
-  if(!divEl.value || !distEl.value || !upaEl.value || !uniEl.value){
-    showToast('⚠️ ৪টাই বাছতে হইবো - বিভাগ, জেলা, উপজেলা, ইউনিয়ন');
+  let custom=document.getElementById('setupUniCustom').value.trim();
+  if(!divEl.value || !distEl.value || !upaEl.value || (!uniEl.value && !custom)){
+    showToast('⚠️ বিভাগ, জেলা, উপজেলা বাছো + ইউনিয়ন বাছো অথবা নিচে লিখো');
     return;
   }
-  let custom=document.getElementById('setupUniCustom').value.trim();
   let divTxt=divEl.options[divEl.selectedIndex]?.text||divEl.value;
   let distTxt=distEl.options[distEl.selectedIndex]?.text||distEl.value;
   let upaTxt=upaEl.options[upaEl.selectedIndex]?.text||upaEl.value;
