@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
 import { toast } from "sonner";
 
@@ -23,37 +24,44 @@ interface OpenAppButtonProps {
   className?: string;
 }
 
-/** The main call to action. Opens the app once its link is set in src/lib/site.ts. */
 export function OpenAppButton({ size = "lg", tone = "brand", className }: OpenAppButtonProps) {
   const classes = cn(base, sizes[size], tones[tone], className);
+  const [deferred, setDeferred] = useState<any>(null);
+
+  useEffect(() => {
+    const handler = (e: any) => {
+      e.preventDefault();
+      setDeferred(e);
+    };
+    window.addEventListener("beforeinstallprompt", handler);
+    return () => window.removeEventListener("beforeinstallprompt", handler);
+  }, []);
+
   const content = (
     <>
-      ইন্সটল করুন
-      <Download
-        aria-hidden
-        className="size-[1.1em] transition-transform duration-200 group-hover:translate-y-0.5"
-      />
+      ইনস্টল করুন
+      <Download aria-hidden className="size-[1.1em] transition-transform duration-200 group-hover:translate-y-0.5" />
     </>
   );
 
-  if (APP_URL) {
-    return (
-      <a href={APP_URL} className={classes}>
-        {content}
-      </a>
-    );
-  }
+  const handleClick = async () => {
+    if (deferred) {
+      deferred.prompt();
+      const choice = await deferred.userChoice;
+      setDeferred(null);
+      if (choice?.outcome === "accepted") return;
+    }
+    if (APP_URL) {
+      window.location.href = APP_URL;
+      return;
+    }
+    toast("অ্যাপের লিংক শিগগিরই দেওয়া হইবো", {
+      description: "একটু পরে আবার চাপ দীন।",
+    });
+  };
 
   return (
-    <button
-      type="button"
-      className={classes}
-      onClick={() =>
-        toast("অ্যাপের লিংক শিগগিরই দেওয়া হইবো", {
-          description: "একটু পরে আবার চাপ দিন।",
-        })
-      }
-    >
+    <button type="button" className={classes} onClick={handleClick}>
       {content}
     </button>
   );
