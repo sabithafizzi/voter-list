@@ -1,15 +1,6 @@
 <div align="center">
 
-<p align="center">
-  <a href="https://github.com/sabithafizzi/voter-list">
-    <img src="badge-github.png" alt="Get it on GitHub" width="170">
-  </a>
-  <a href="https://github.com/sabithafizzi/voter-list/releases">
-    <img src="badge-apk.png" alt="Download APK" width="170">
-  </a>
-</p>
-
-  <picture>
+<picture>
     <source media="(prefers-color-scheme: dark)" srcset="Assets/banner.png">
     <img alt="Baghasura Union Voter List - Offline Voter Search & Token App" src="Assets/banner.png" width="100%">
   </picture>
@@ -17,8 +8,8 @@
   <h3>Baghasura Union Voter List - Offline voter search, token & details app.</h3>
 
   <p>
-  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Get it on GitHub" src="https://img.shields.io/badge/Get_it_on-GitHub-black?style=for-the-badge&logo=github" height="60"></a>
-  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img alt="Download APK" src="https://img.shields.io/badge/Download-APK-green?style=for-the-badge&logo=android" height="60"></a>
+  <a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img src="badge-github.png" alt="Get it on GitHub" width="190"></a>
+<a href="https://github.com/sabithafizzi/voter-list/releases/latest"><img src="badge-apk.png" alt="Download APK" width="190"></a>
   </p>
   <p align="center">
   <img src="https://voter-list-bice.vercel.app/api/badge?t=android" width="49%">
